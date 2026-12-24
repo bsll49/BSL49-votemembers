@@ -32,8 +32,36 @@ function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-
 function refreshDay(){if(localStorage.getItem(DAYKEY)!==today()){localStorage.setItem(DAYKEY,today());localStorage.setItem(USEDKEY,'0')}}
 function used(){refreshDay();return Number(localStorage.getItem(USEDKEY)||0)}
 function render(){const area=document.getElementById('members');area.innerHTML='';state.members.forEach((m,i)=>{let card=document.createElement('article');card.className='member';let info=document.createElement('div');let name=document.createElement('h3');name.textContent=m.name;let gen=document.createElement('small');gen.className='generation';gen.textContent=m.generation||'';let btn=document.createElement('button');btn.className='vote';btn.textContent='Vote';btn.disabled=used()>=5;btn.onclick=()=>cast(i);info.append(name);if(m.generation)info.append(gen);card.append(info,btn);area.append(card)});document.getElementById('quota').textContent='FREE 5 VOTE · Sisa '+Math.max(0,5-used())+' vote'}
-function cast(i){if(used()>=5){alert('Free vote hari ini sudah habis. Coba lagi besok, ya!');return}let id=String(i);state.votes[id]=(state.votes[id]||0)+1;save();localStorage.setItem(USEDKEY,String(used()+1));render()}
-function adminRender(){let total=Object.values(state.votes).reduce((a,b)=>a+Number(b||0),0);document.getElementById('totalCount').textContent=total;document.getElementById('memberCount').textContent=state.members.length;let rows=document.getElementById('adminRows');rows.innerHTML='';state.members.forEach((m,i)=>{let r=document.createElement('div');r.className='admin-row';let n=document.createElement('span');n.textContent=m.name;let v=document.createElement('strong');v.textContent=(state.votes[String(i)]||0)+' vote';r.append(n,v);rows.append(r)})}
+async function cast(i){
+  const voterKey = localStorage.getItem('bsl49_voter_key') ||
+    (function(){
+      const key = crypto.randomUUID();
+      localStorage.setItem('bsl49_voter_key', key);
+      return key;
+    })();
+
+  const member = state.members[i];
+  const memberId = i + 1;
+
+  const { data, error } = await sb.rpc('cast_vote', {
+    p_member_id: memberId,
+    p_voter_key: voterKey
+  });
+
+  if(error){
+    alert('Vote gagal dikirim. Coba lagi.');
+    console.error(error);
+    return;
+  }
+
+  if(data !== true){
+    alert('Jatah 5 vote hari ini sudah habis.');
+    return;
+  }
+
+  localStorage.setItem(USEDKEY, String(used() + 1));
+  render();
+}function adminRender(){let total=Object.values(state.votes).reduce((a,b)=>a+Number(b||0),0);document.getElementById('totalCount').textContent=total;document.getElementById('memberCount').textContent=state.members.length;let rows=document.getElementById('adminRows');rows.innerHTML='';state.members.forEach((m,i)=>{let r=document.createElement('div');r.className='admin-row';let n=document.createElement('span');n.textContent=m.name;let v=document.createElement('strong');v.textContent=(state.votes[String(i)]||0)+' vote';r.append(n,v);rows.append(r)})}
 function openAdmin(){document.getElementById('adminPanel').classList.add('open');adminRender();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})}
 let taps=0,timer;document.getElementById('secretLogo').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,2200);if(taps>=5){taps=0;let pass=localStorage.getItem(PASSKEY);if(!pass){let p=prompt('Buat password admin baru:');if(!p||p.length<8){alert('Password minimal 8 karakter.');return}localStorage.setItem(PASSKEY,p);alert('Password admin berhasil dibuat.');openAdmin();return}let entered=prompt('Masukkan password admin:');if(entered===pass)openAdmin();else if(entered!==null)alert('Password salah.')}});
 document.getElementById('closeAdmin').onclick=()=>document.getElementById('adminPanel').classList.remove('open');
