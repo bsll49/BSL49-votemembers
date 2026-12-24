@@ -20,13 +20,6 @@
 <script>
 const KEY=
 const KEY='bsl49_vote_data_v1', DAYKEY='bsl49_vote_day_v1', USEDKEY='bsl49_vote_used_v1', PASSKEY='bsl49_admin_pass_v1';
-  const SUPABASE_URL='https://espbzspabxdjsckmlutc.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY=sb_publishable_l6rXbge3ddSc2edfbhnGKw_gA5UcWrt;
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-  sb.from('members').select('id').limit(1).then(({data,error})=>{
-  if(error) alert('Koneksi gagal: '+error.message);
-  else alert('Supabase berhasil tersambung!');
-});
 const initialMembers=[{name:'shella'},{name:'Shen Yue'},{name:'chellyn'},{name:'Sêalyn'},{name:'Hayinn'},{name:'Kynna'},{name:'Nachia'},{name:'vanyillie'},{name:'vionne'},{name:'Kiraa'},{name:'Akilah'},{name:'Axxayin'},{name:'Asha'},{name:'Evelyn'},{name:'Fia'},{name:'Nacu'},{name:'Naya'},{name:'syeryn'},{name:'syzea'},{name:'Croise',generation:'Gen 4'},{name:'Yora'},{name:'Eleora'},{name:'Näellys'},{name:'Cheezuka'},{name:'Elodie'},{name:'Seraphine'},{name:'Xyerine'},{name:'Kylin'},{name:'Grace'},{name:'Leonnie'},{name:'Jemai'},{name:'callista'},{name:'Harllete'},{name:'Kirei'},{name:'Shanaella'},{name:'Cathnaeelie'},{name:'Butter'},{name:'Naelyn'},{name:'Ynaelle'},{name:'Väesharyñ'},{name:'Myumie'},{name:'Shazie'},{name:'Myaca'},{name:'Kimberly'},{name:'Moana'},{name:'Kaelyne'},{name:'Kanala'},{name:'Ayeena'},{name:'Mona'}];
 const generations=['Generasi 01','Generasi 01','Generasi 01','Generasi 03','Generasi 03','Generasi 03','Generasi 03',
 'Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 04','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05','Generasi 05'];
