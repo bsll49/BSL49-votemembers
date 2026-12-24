@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,9 +15,7 @@
 <div class="footer">BSL49 · BLUE STAR LIGHT</div>
 <section class="admin-panel" id="adminPanel"><h2>BSL49 Secret Admin Panel</h2><p>Ringkasan vote yang tercatat di browser/perangkat ini.</p><div class="stats"><div class="stat"><small>Total seluruh vote</small><strong id="totalCount">0</strong></div><div class="stat"><small>Jumlah member</small><strong id="memberCount">0</strong></div></div><h3 style="font-size:14px">Perolehan vote member</h3><div id="adminRows"></div><div class="admin-actions"><button id="editMembers">Edit nama member</button><button id="changePass">Ganti password admin</button><button class="danger" id="resetVotes">Reset seluruh vote</button><button id="closeAdmin">Tutup panel</button></div><p class="smallnote">Catatan: versi file ini masih menyimpan vote di browser/perangkat masing-masing. Rekap gabungan dari semua pengunjung memerlukan koneksi database online (misalnya Supabase) dan autentikasi admin di server.</p></section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const KEY=
 const KEY='bsl49_vote_data_v1', DAYKEY='bsl49_vote_day_v1', USEDKEY='bsl49_vote_used_v1', PASSKEY='bsl49_admin_pass_v1';
 const initialMembers=[{name:'shella'},{name:'Shen Yue'},{name:'chellyn'},{name:'Sêalyn'},{name:'Hayinn'},{name:'Kynna'},{name:'Nachia'},{name:'vanyillie'},{name:'vionne'},{name:'Kiraa'},{name:'Akilah'},{name:'Axxayin'},{name:'Asha'},{name:'Evelyn'},{name:'Fia'},{name:'Nacu'},{name:'Naya'},{name:'syeryn'},{name:'syzea'},{name:'Croise',generation:'Gen 4'},{name:'Yora'},{name:'Eleora'},{name:'Näellys'},{name:'Cheezuka'},{name:'Elodie'},{name:'Seraphine'},{name:'Xyerine'},{name:'Kylin'},{name:'Grace'},{name:'Leonnie'},{name:'Jemai'},{name:'callista'},{name:'Harllete'},{name:'Kirei'},{name:'Shanaella'},{name:'Cathnaeelie'},{name:'Butter'},{name:'Naelyn'},{name:'Ynaelle'},{name:'Väesharyñ'},{name:'Myumie'},{name:'Shazie'},{name:'Myaca'},{name:'Kimberly'},{name:'Moana'},{name:'Kaelyne'},{name:'Kanala'},{name:'Ayeena'},{name:'Mona'}];
 const generations=['Generasi 01','Generasi 01','Generasi 01','Generasi 03','Generasi 03','Generasi 03','Generasi 03',
